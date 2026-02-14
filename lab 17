@@ -1,0 +1,17 @@
+import pandas as pd
+from sklearn.preprocessing import MinMaxScaler, StandardScaler, RobustScaler
+
+a = pd.read_csv("/mnt/data/day17_scaling.csv")
+b = a.select_dtypes(include="number")
+
+c = MinMaxScaler()
+d = StandardScaler()
+e = RobustScaler()
+f = pd.DataFrame(c.fit_transform(b), columns=b.columns)
+g = pd.DataFrame(d.fit_transform(b), columns=b.columns)
+h = pd.DataFrame(e.fit_transform(b), columns=b.columns)
+
+print(b.describe())
+print(f.describe())
+print(g.describe())
+print(h.describe())
